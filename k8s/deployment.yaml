@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: fastapi
-          image: ghcr.io/ouad002/k8s-fastapi-RAG:sha-89ffe94
+          image: ghcr.io/ouad002/k8s-fastapi-rag:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
@@ -26,7 +26,6 @@ spec:
               port: 8000
             initialDelaySeconds: 3
             periodSeconds: 5
-
           livenessProbe:
             httpGet:
               path: /health
