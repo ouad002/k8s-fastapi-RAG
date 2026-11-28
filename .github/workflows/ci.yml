@@ -6,6 +6,30 @@ on:
   pull_request:
 
 jobs:
+  code-and-iac-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Bandit Python SAST scan
+        run: |
+          pip install --quiet bandit
+          bandit -r app/
+
+      - name: Run Trivy Kubernetes manifest scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'config'
+          scan-ref: 'k8s/'
+          format: 'table'
+          exit-code: '1'
+          severity: 'CRITICAL,HIGH,MEDIUM'
   build-and-test:
     runs-on: ubuntu-latest
     steps:
