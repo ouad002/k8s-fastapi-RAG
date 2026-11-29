@@ -1,0 +1,33 @@
+prometheus:
+  prometheusSpec:
+    # Allows Prometheus to scrape any ServiceMonitor you add to k8s/ without extra Helm labels
+    serviceMonitorSelectorNilUsesHelmValues: false
+    retention: 2d
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+      limits:
+        memory: 1Gi
+
+grafana:
+  adminPassword: admin
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 512Mi
+
+alertmanager:
+  enabled: false
+
+# Disable control-plane scrapers that report false-positive TargetDown errors inside kind
+kubeEtcd:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
